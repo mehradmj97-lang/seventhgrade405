@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#165bd8"><title>Mehrad English</title>
+<style>
+:root{--blue:#165bd8;--navy:#123b83;--yellow:#ffd44d;--bg:#f3f7ff;--ink:#17243b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf2ff,#f9fbff);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#165bd8,#123b83);color:white;padding:22px 16px 26px;text-align:center;border-radius:0 0 28px 28px}
+.logo{width:82px;height:82px;border-radius:50%;background:#fff3bd;color:#123b83;border:4px solid var(--yellow);display:grid;place-items:center;font-size:30px;font-weight:bold;margin:0 auto 10px}
+h1{margin:5px;font-size:27px}header p{margin:8px 0 0;color:#e5efff}
+main{max-width:760px;margin:0 auto;padding:16px}.panel{background:white;border:1px solid #e0e9fb;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #163c7710}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+button{border:0;border-radius:12px;padding:12px;background:var(--blue);color:white;font-weight:bold;font-size:15px;cursor:pointer}button.secondary{background:#e8efff;color:#17458e}button.yellow{background:var(--yellow);color:#26344d}
+input,select{width:100%;padding:12px;border:1px solid #ccd9f2;border-radius:12px;font-size:16px;margin:6px 0}
+.word{font-size:36px;font-weight:bold;color:var(--blue);direction:ltr;text-align:center;margin:15px}.meaning{font-size:22px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.muted{color:#6c7890;font-size:13px}.lettergrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lettergrid button{padding:9px;background:#eef3ff;color:#17458e}
+.progress{height:10px;background:#e6edfa;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#27b47e;width:0}.hide{display:none}footer{text-align:center;padding:18px;color:#68758e;font-size:13px}
+</style></head>
+<body>
+<header><div class="logo">M</div><h1>Mehrad English</h1><p>Learn • Play • Grow</p><p>طراحی و توسعه: <b>مهراد محمدجانی</b></p></header>
+<main>
+<div class="panel"><b>پیشرفت یادگیری</b><p id="stats">۰ از 52 کلمه تمرین شده</p><div class="progress"><span id="bar"></span></div></div>
+<nav><button onclick="show('cards')">فلش‌کارت</button><button onclick="show('quiz')">آزمون</button><button onclick="show('words')">فهرست کلمات</button></nav>
+<section id="cards" class="panel"><h2>فلش‌کارت آموزشی</h2><p class="muted">فقط کلمات فهرست ارائه‌شده در برنامه استفاده شده‌اند.</p><div id="card"></div><div class="row"><button class="secondary" onclick="prev()">قبلی</button><button class="yellow" onclick="mark()">تمرین کردم ✓</button><button onclick="next()">بعدی</button></div></section>
+<section id="quiz" class="panel hide"><h2>آزمون چهارگزینه‌ای</h2><p id="q"></p><div id="opts"></div><p id="feedback"></p><button onclick="newQuiz()">سؤال بعدی</button></section>
+<section id="words" class="panel hide"><h2>کلمات برنامه</h2><input id="search" placeholder="جست‌وجوی کلمه..." oninput="renderWords()"><div id="wordlist"></div></section>
+<section class="panel"><h3>حروف انگلیسی</h3><div class="lettergrid" id="letters"></div><p id="letterhint" class="muted">حرفی را انتخاب کن؛ کلمات موجود با آن حرف نمایش داده می‌شوند.</p></section>
+<section class="panel"><h3>درباره برنامه</h3><p>Mehrad English یک اپ آموزشی ساده برای تمرین واژگان انگلیسی است.</p><b>مؤلف و طراح: مهراد محمدجانی</b></section>
+<footer>نسخه آفلاین مستقل • ساخته‌شده برای Mehrad English</footer>
+</main>
+<script>
+const words=[{"word": "apple", "meaning": "سیب"}, {"word": "ball", "meaning": "توپ"}, {"word": "boy", "meaning": "پسر"}, {"word": "baby", "meaning": "نوزاد"}, {"word": "circle", "meaning": "دایره"}, {"word": "bicycle", "meaning": "دوچرخه"}, {"word": "door", "meaning": "در"}, {"word": "bread", "meaning": "نان"}, {"word": "English", "meaning": "انگلیسی"}, {"word": "bed", "meaning": "تخت"}, {"word": "friend", "meaning": "دوست"}, {"word": "knife", "meaning": "چاقو"}, {"word": "girl", "meaning": "دختر"}, {"word": "bag", "meaning": "کیف"}, {"word": "hen", "meaning": "مرغ"}, {"word": "Ahmad", "meaning": "احمد"}, {"word": "Iran", "meaning": "ایران"}, {"word": "fish", "meaning": "ماهی"}, {"word": "Japan", "meaning": "ژاپن"}, {"word": "pajamas", "meaning": "لباس خواب"}, {"word": "kebab", "meaning": "کباب"}, {"word": "cook", "meaning": "آشپز"}, {"word": "lamp", "meaning": "چراغ"}, {"word": "family", "meaning": "خانواده"}, {"word": "man", "meaning": "مرد"}, {"word": "room", "meaning": "اتاق"}, {"word": "nurse", "meaning": "پرستار"}, {"word": "nine", "meaning": "نه"}, {"word": "orange", "meaning": "پرتقال"}, {"word": "radio", "meaning": "رادیو"}, {"word": "pen", "meaning": "خودکار"}, {"word": "map", "meaning": "نقشه"}, {"word": "quiet", "meaning": "ساکت"}, {"word": "mosque", "meaning": "مسجد"}, {"word": "rice", "meaning": "برنج"}, {"word": "car", "meaning": "ماشین"}, {"word": "student", "meaning": "دانش‌آموز"}, {"word": "dress", "meaning": "لباس/پیراهن"}, {"word": "teacher", "meaning": "معلم"}, {"word": "dentist", "meaning": "دندان‌پزشک"}, {"word": "umbrella", "meaning": "چتر"}, {"word": "cup", "meaning": "فنجان"}, {"word": "van", "meaning": "ون"}, {"word": "seven", "meaning": "هفت"}, {"word": "window", "meaning": "پنجره"}, {"word": "swim", "meaning": "شنا کردن"}, {"word": "x ray", "meaning": "اشعه ایکس"}, {"word": "six", "meaning": "شش"}, {"word": "yard", "meaning": "حیاط"}, {"word": "play", "meaning": "بازی کردن"}, {"word": "zipper", "meaning": "زیپ"}, {"word": "puzzle", "meaning": "پازل"}];
+let idx=0, learned=new Set(JSON.parse(localStorage.getItem('learnedME')||'[]')), quizWord=null;
+function fa(n){return n.toLocaleString('fa-IR')}
+function renderCard(){let w=words[idx];document.getElementById('card').innerHTML=`<div class="word">${w.word}</div><div class="meaning">${w.meaning}</div><p class="muted" style="text-align:center">${idx+1} / ${words.length}</p>`;}
+function updateStats(){document.getElementById('stats').textContent=fa(learned.size)+' از '+fa(words.length)+' کلمه تمرین شده';document.getElementById('bar').style.width=(learned.size/words.length*100)+'%';}
+function next(){idx=(idx+1)%words.length;renderCard()}function prev(){idx=(idx+words.length-1)%words.length;renderCard()}
+function mark(){learned.add(idx);localStorage.setItem('learnedME',JSON.stringify([...learned]));updateStats();next()}
+function show(id){['cards','quiz','words'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));if(id==='quiz')newQuiz();if(id==='words')renderWords()}
+function newQuiz(){quizWord=words[Math.floor(Math.random()*words.length)];let opts=[quizWord,...Array.from({length:3},()=>words[Math.floor(Math.random()*words.length)])];opts=[...new Map(opts.map(x=>[x.word,x])).values()].sort(()=>Math.random()-.5);while(opts.length<4){let x=words[Math.floor(Math.random()*words.length)];if(!opts.some(o=>o.word===x.word))opts.push(x)}opts=opts.slice(0,4).sort(()=>Math.random()-.5);document.getElementById('q').innerHTML='معنی این کلمه چیست؟<div class="word">'+quizWord.word+'</div>';document.getElementById('feedback').textContent='';document.getElementById('opts').innerHTML=opts.map(o=>`<button class="secondary" style="display:block;width:100%;margin:7px 0" onclick="answer('${o.word}')">${o.meaning}</button>`).join('')}
+function answer(w){document.getElementById('feedback').textContent=w===quizWord.word?'آفرین! پاسخ درست است.':'پاسخ درست: '+quizWord.meaning;}
+function renderWords(){let s=(document.getElementById('search').value||'').toLowerCase();document.getElementById('wordlist').innerHTML=words.filter(w=>w.word.toLowerCase().includes(s)||w.meaning.includes(s)).map(w=>`<p dir="ltr" style="text-align:left;border-bottom:1px solid #edf1f8;padding:8px"><b>${w.word}</b> — <span dir="rtl">${w.meaning}</span></p>`).join('')}
+function letters(){let abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');document.getElementById('letters').innerHTML=abc.map(l=>`<button onclick="letter('${l}')">${l}</button>`).join('')}
+function letter(l){let found=words.filter(w=>w.word.toUpperCase().startsWith(l));document.getElementById('letterhint').textContent=found.length?l+': '+found.map(w=>w.word).join('، '):'برای این حرف در فهرست شما کلمه‌ای نیست.'}
+renderCard();updateStats();letters();
+</script></body></html>
